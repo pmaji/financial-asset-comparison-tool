@@ -1,3 +1,14 @@
+> [!WARNING]
+> **This project is archived and no longer works.** It is kept for reference only.
+>
+> - The Coin Metrics price files it depends on are no longer available, so every crypto comparison fails.
+> - The code does not run correctly with current versions of its R packages, so stock comparisons fail too.
+> - Repairing those two problems is not enough: the Sharpe ratio chart then shows the same number under three different labels, and assets whose price data has ended appear to hold a steady price. Do not use it for investment decisions.
+>
+> Please do not send funds to any donation addresses found in older versions.
+>
+> Thank you to everyone who starred, forked, and contributed. The MIT license still applies, so you are welcome to fork it.
+
 ## Introduction
 
 Welcome! The **Financial Asset Comparison Tool** is an R Shiny App that facilitates the comparison of a myriad of assets--both traditional and crypto--across time. The idea for this tool came to me when I was trading crypto-currencies actively, and spending a decent amount of time in investor telegram chats and forums. A common argument I would see was over what asset one should have invested in a short while ago, but it was clear that most such discussions were fueled by emotion--primarily ["FOMO"](https://en.oxforddictionaries.com/definition/us/fomo)--as opposed to testable metrics. This isn't just a popular type of discussion in the crypto investing space; in fact, it may be even more common in traditional finance. I wanted to create a tool that would be able to settle all such asset performance comparison questions, regardless of whether the question was about traditional assets such as equities, crypto-assets like Bitcoin and Ethereum, or some combination of both. The tools made available via this app allow for analysis of varying degrees of complexity, as can be seen in the visualization below.
@@ -21,7 +32,7 @@ To determine what metrics might be of greatest importance to your particular que
      
 This tool is modular in nature, such that there are some parameters that affect the entire app, and others that only affect certain outputs. This allows the user, at a high level, to select assets of interest, a date-range of relevance, and an initial investment amount, and thereafter compare the chosen assets using a variety of metrics. The app facilitates this procedural evaluation by nature of its layout, such that there are sections that focus on portfolio value, simple returns, and risk-adjusted returns. 
 
-Over the course of the rest of this document, we will walk through all of the features of the app one-by-one, explaining their purpose and functionality, along with any pertinent technical details. There is plenty of explanatory material contained within the web app UI itself, primarily via small comments explaining inputs, and embedded hyperlinks that provide more information about particular metrics or definitions. In cases where I provide such links and explanation wthin the app UI, I will not repeat the explanation here. In all screenshots of the app below, I will be using **Bitcoin (btc)** and **Ethereum (eth)** as the two assets to be compared. Read all the way through the final section to learn how you can support this project and how to access the app. I hope this tool helps you make more informed financial decisions moving forward, and better evaluate those you have made previously!
+Over the course of the rest of this document, we will walk through all of the features of the app one-by-one, explaining their purpose and functionality, along with any pertinent technical details. There is plenty of explanatory material contained within the web app UI itself, primarily via small comments explaining inputs, and embedded hyperlinks that provide more information about particular metrics or definitions. In cases where I provide such links and explanation wthin the app UI, I will not repeat the explanation here. In all screenshots of the app below, I will be using **Bitcoin (btc)** and **Ethereum (eth)** as the two assets to be compared. I hope this tool helps you make more informed financial decisions moving forward, and better evaluate those you have made previously!
 
 
 ## UI Overview: Sidebar UI Elements
@@ -76,43 +87,3 @@ The app is laid out in such a way that as you descend vertically, you follow a l
 ## Technical Details
 
 Crypto currency data is scraped from [Coin Metrics](https://coinmetrics.io/). Stock market OHCL data is obtained via [the Yahoo Finance functions](https://www.rdocumentation.org/packages/quantmod/versions/0.4-12/topics/getSymbols.yahoo) in the QuantMod R package. The main app structure and functionalities, along with all necessary packages, can be found in the app.R, while all analytic, data-cleaning, and visualization functions can be found in the Functions.R file.
-
-## Support Needed
-
-Below is a summary of the ways in which anyone interested can assist with / support the project :
-
-1. Technical assistance and ideation:
-
-     1. If you have coding experience, check out the code and issues tab and see if you can help with anything or propose new additions. There are also a few issues that, while unaddressed, were not hyper-important and were subsequently closed due to a lack of capacity, so if you're looking to help out, start by looking through the most recently closed issues for some that still have components that aren't completely finished. 
-     
-     2. If you want new features integrated or have any other ideas, open a new issue and I'll address it ASAP.
-
-2. Overall promotion:
-
-     1. Keep sharing with you friends / fellow traders / coders so that we can get more constructive feedback.
-     
-     2. **Consider starring us on GitHub** as a means of sharing this project with the broader community.
-
-## Contribution Rules
-
-All are welcome to contribute issues / pull-requests to the codebase. All I ask is that you include a detailed description of your contribution, that your code is thoroughly-commented, and that you test your contribution locally with the most recent version of the Master branch integrated prior to submitting the PR. If you have further questions about collaboration, feel free to open and issue.
-
-## How to Access the App
-
-Presently, the app is [hosted here](https://pjeff.shinyapps.io/financial-asset-comparison-tool/), although I recommend using this link sparingly, as I only have a small amount of free runtime allocated to this app via my shinyapps.io account. That said, the app can also be run locally quite easily. Even if you have no R experience. Simply install R (I also recommend using R-Studio as your IDE), and then clone / fork the GitHub repository, and open the app.R file.
-
-Upon opening the app.R file, install all of the packages referenced in the library statements at the top of the code. For example, given that first package needed is "shiny", you would type the following in the R console which you can open by running the command `R`.
-
-```R 
-install.packages(c("shiny", "xts", "quantmod", "zoo", "TTR", "htmlwidgets", "data.table", "rsconnect", "plotly", "plyr", "dplyr", "tidyr", "shinythemes", "PerformanceAnalytics", "DT", "formattable", "shinydashboard", "ggplot2", "reshape2", "scales", "lubridate"))
-```
-
-Do this for all packages listed in the app.R, and then to run the app, open a terminal, cd to wherever you have cloned the repository, and type:
-
-```R
-R -e "shiny::runApp('app.R')"
-```
-
-This will initialize the app locally, and will print the address to enter into your browser of choice for local viewing. 
-
-**I hope that this explanation has proven helpful to you, and that you enjoy and benefit from my tool!** 
